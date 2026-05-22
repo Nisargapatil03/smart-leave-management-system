@@ -4,6 +4,7 @@ import com.project.leave_project.entity.Employee;
 import com.project.leave_project.service.EmployeeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 import java.util.List;
 
 @RestController
@@ -14,7 +15,7 @@ public class EmployeeController {
     private EmployeeService service;
 
     @PostMapping("/add")
-    public Employee addEmployee(@RequestBody Employee employee) {
+    public Employee addEmployee(@Valid @RequestBody Employee employee) {
 
         return service.addEmployee(employee);
     }
@@ -27,5 +28,10 @@ public class EmployeeController {
     public Employee getEmployeeById(@PathVariable Long id) {
 
         return service.getEmployeeById(id);
+    }
+    @DeleteMapping("/{id}")
+    public String deleteEmployee(@PathVariable Long id) {
+
+        return service.deleteEmployee(id);
     }
 }

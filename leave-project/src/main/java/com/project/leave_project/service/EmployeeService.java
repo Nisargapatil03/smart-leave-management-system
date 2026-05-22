@@ -24,4 +24,10 @@ public class EmployeeService {
 
         return repository.findById(id).orElse(null);
     }
+    public String deleteEmployee(Long id) {
+
+        repository.deleteById(id);
+
+        return "Employee deleted successfully";
+    }
 }
