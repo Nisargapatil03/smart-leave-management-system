@@ -17,4 +17,14 @@ public class LeaveController {
 
         return service.applyLeave(request);
     }
+    @PutMapping("/approve/{id}")
+    public LeaveRequest approveLeave(@PathVariable Long id) {
+
+        return service.approveLeave(id);
+    }
+    @PutMapping("/reject/{id}")
+    public LeaveRequest rejectLeave(@PathVariable Long id) {
+
+        return service.rejectLeave(id);
+    }
 }

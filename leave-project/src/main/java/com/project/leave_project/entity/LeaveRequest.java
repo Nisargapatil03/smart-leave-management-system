@@ -19,6 +19,5 @@ public class LeaveRequest {
 
     private Long employeeId;
 
-    public void setStatus(String pending) {
-    }
+
 }
