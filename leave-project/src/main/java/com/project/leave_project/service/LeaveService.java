@@ -4,7 +4,7 @@ import com.project.leave_project.entity.LeaveRequest;
 import com.project.leave_project.repository.LeaveRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
+import java.util.List;
 @Service
 public class LeaveService {
 
@@ -42,5 +42,9 @@ public class LeaveService {
         }
 
         return null;
+    }
+    public List<LeaveRequest> getAllLeaves() {
+
+        return repository.findAll();
     }
 }

@@ -4,6 +4,7 @@ import com.project.leave_project.entity.LeaveRequest;
 import com.project.leave_project.service.LeaveService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
 @RestController
 @RequestMapping("/leave")
@@ -26,5 +27,10 @@ public class LeaveController {
     public LeaveRequest rejectLeave(@PathVariable Long id) {
 
         return service.rejectLeave(id);
+    }
+    @GetMapping("/all")
+    public List<LeaveRequest> getAllLeaves() {
+
+        return service.getAllLeaves();
     }
 }
