@@ -47,4 +47,5 @@ public class LeaveService {
 
         return repository.findAll();
     }
+
 }

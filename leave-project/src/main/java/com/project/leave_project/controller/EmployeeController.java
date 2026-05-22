@@ -23,4 +23,9 @@ public class EmployeeController {
 
         return service.getAllEmployees();
     }
+    @GetMapping("/{id}")
+    public Employee getEmployeeById(@PathVariable Long id) {
+
+        return service.getEmployeeById(id);
+    }
 }

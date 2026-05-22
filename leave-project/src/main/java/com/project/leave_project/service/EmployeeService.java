@@ -20,4 +20,8 @@ public class EmployeeService {
 
         return repository.findAll();
     }
+    public Employee getEmployeeById(Long id) {
+
+        return repository.findById(id).orElse(null);
+    }
 }
